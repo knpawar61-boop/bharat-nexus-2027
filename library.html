@@ -3,308 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BHARAT NEXUS LIBRARY — Open Knowledge & Study Hub</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <title>BHARAT NEXUS LIBRARY — Open Knowledge &amp; Study Hub</title>
+  <meta name="description" content="Bharat Nexus Open Knowledge Library — Free study notes, market basics, office skills, and online safety guides in English, Hindi, and Marathi." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141414'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FACC15' font-family='sans-serif' font-size='32' font-weight='bold'%3EBN%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
   <style>
-    :root {
-      --bg-color: #F3F3F3;
-      --surface-color: #FFFFFF;
-      --dark-card: #141414;
-      --card-inner: #1E1E1E;
-      --text-main: #161616;
-      --text-muted: #666666;
-      --border-light: #DCDCDC;
-      --border-dark: #2E2E2E;
-      --accent: #FACC15;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      line-height: 1.5;
-      overflow-x: hidden;
-    }
-
-    /* 1. TOP MOVING MARQUEE */
-    .marquee-bar {
-      width: 100%;
-      border-bottom: 1px solid var(--border-light);
-      padding: 10px 0;
-      overflow: hidden;
-      white-space: nowrap;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      background: var(--bg-color);
-    }
-
-    .marquee-track {
-      display: inline-block;
-      animation: scrollTicker 28s linear infinite;
-    }
-
-    .marquee-track span {
-      margin: 0 24px;
-    }
-
-    .marquee-track strong {
-      color: var(--text-main);
-      font-weight: 600;
-    }
-
-    @keyframes scrollTicker {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* 2. HEADER & UTILITY CONTROLS */
-    header {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 18px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .brand-logo {
-      font-weight: 800;
-      font-size: 1.25rem;
-      letter-spacing: -0.04em;
-      text-decoration: none;
-      color: var(--text-main);
-    }
-
-    .nav-pill {
-      text-decoration: none;
-      color: var(--text-main);
-      background: var(--surface-color);
-      border: 1px solid var(--border-light);
-      padding: 7px 14px;
-      border-radius: 6px;
-      font-size: 0.84rem;
-      font-weight: 500;
-      transition: background 0.2s;
-    }
-
-    .nav-pill:hover {
-      background: #E8E8E8;
-    }
-
-    .utility-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .tool-btn {
-      background: var(--surface-color);
-      border: 1px solid var(--border-light);
-      color: var(--text-main);
-      padding: 7px 12px;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .tool-btn:hover {
-      border-color: var(--text-main);
-    }
-
-    .tool-btn.active {
-      background: var(--dark-card);
-      color: #FFFFFF;
-      border-color: var(--dark-card);
-    }
-
-    /* 3. OVERSIZED EDITORIAL HERO */
-    .hero {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 44px 28px 48px;
-      text-align: center;
-    }
-
-    .badge-box {
-      display: inline-block;
-      border: 1px solid var(--border-light);
-      border-radius: 8px;
-      padding: 7px 14px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-      background: var(--surface-color);
-    }
-
-    .hero h1 {
-      font-size: clamp(2.6rem, 8.5vw, 7.2rem);
-      font-weight: 700;
-      letter-spacing: -0.045em;
-      line-height: 0.96;
-      color: var(--text-main);
-      margin: 8px 0 16px;
-      text-transform: uppercase;
-    }
-
-    .hero-date {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    /* 4. MAIN DARK EDITORIAL WORKSPACE */
-    .workspace-wrapper {
-      max-width: 1360px;
-      margin: 0 auto 80px;
-      padding: 0 28px;
-    }
-
-    .workspace-frame {
-      background: var(--dark-card);
-      border-radius: 18px;
-      padding: 36px;
-      color: #FFFFFF;
-    }
-
-    /* Daily Motivation Banner inside Dark Frame */
-    .quote-panel {
-      background: var(--card-inner);
+    .quote-banner {
+      background: var(--bg-dark-card);
       border: 1px solid var(--border-dark);
-      border-radius: 12px;
-      padding: 24px 28px;
+      border-radius: 14px;
+      padding: 26px 28px;
       margin-bottom: 28px;
+      text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
-      gap: 12px;
-    }
-
-    .quote-label {
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 700;
+      gap: 10px;
     }
 
     .quote-text {
       font-size: 1.08rem;
       font-weight: 500;
       max-width: 720px;
-      color: #F5F5F5;
+      color: #FFFFFF;
     }
 
     .quote-author {
       font-size: 0.85rem;
-      color: #999999;
+      color: var(--text-muted-dark);
     }
 
-    .quote-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .dark-btn {
-      background: #2A2A2A;
-      color: #FFFFFF;
-      border: 1px solid #3D3D3D;
-      padding: 7px 14px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .dark-btn:hover {
-      background: #3A3A3A;
-    }
-
-    /* Search & Filter Shelves */
-    .controls-row {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-
-    .library-search {
-      width: 100%;
-      background: #1E1E1E;
-      border: 1px solid #333333;
-      border-radius: 10px;
-      padding: 13px 18px;
-      font-size: 0.95rem;
-      color: #FFFFFF;
-      outline: none;
-    }
-
-    .library-search:focus {
-      border-color: var(--accent);
-    }
-
-    .shelves-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .shelf-pill {
-      background: #1E1E1E;
-      color: #CCCCCC;
-      border: 1px solid #2E2E2E;
-      padding: 7px 15px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .shelf-pill:hover {
-      border-color: #666666;
-      color: #FFFFFF;
-    }
-
-    .shelf-pill.active {
-      background: var(--accent);
-      color: #111111;
-      border-color: var(--accent);
-      font-weight: 700;
-    }
-
-    /* Notes Grid */
     .notes-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
     }
 
     .note-card {
-      background: var(--card-inner);
+      background: var(--bg-dark-card);
       border: 1px solid var(--border-dark);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 24px;
       display: flex;
       flex-direction: column;
@@ -314,7 +55,7 @@
     }
 
     .note-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       border-color: #555555;
     }
 
@@ -323,21 +64,21 @@
       justify-content: space-between;
       align-items: center;
       font-size: 0.76rem;
-      color: #999999;
+      color: var(--text-muted-dark);
       margin-bottom: 10px;
     }
 
     .note-tag {
       background: #2A2A2A;
-      color: #E5E5E5;
+      color: var(--accent);
       padding: 4px 10px;
       border-radius: 6px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .note-card h3 {
-      font-size: 1.15rem;
-      font-weight: 600;
+      font-size: 1.12rem;
+      font-weight: 700;
       color: #FFFFFF;
       margin-bottom: 8px;
       line-height: 1.35;
@@ -345,8 +86,7 @@
 
     .note-card p {
       font-size: 0.88rem;
-      color: #A3A3A3;
-      line-height: 1.55;
+      color: var(--text-muted-dark);
     }
 
     .note-footer {
@@ -354,27 +94,17 @@
       justify-content: space-between;
       align-items: center;
       padding-top: 12px;
-      border-top: 1px solid #2A2A2A;
-    }
-
-    .read-btn {
-      background: #FFFFFF;
-      color: #111111;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
+      border-top: 1px solid var(--border-dark);
     }
 
     .save-btn {
       background: transparent;
-      color: #A3A3A3;
-      border: 1px solid #333333;
+      color: #CCCCCC;
+      border: 1px solid #383838;
       padding: 6px 12px;
-      border-radius: 6px;
+      border-radius: 7px;
       font-size: 0.8rem;
+      font-weight: 600;
       cursor: pointer;
     }
 
@@ -383,11 +113,10 @@
       border-color: var(--accent);
     }
 
-    /* Clean Reader Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
@@ -424,32 +153,135 @@
       background: #141414;
       color: #FFFFFF;
       border: none;
-      padding: 6px 12px;
-      border-radius: 6px;
+      padding: 7px 14px;
+      border-radius: 7px;
       cursor: pointer;
       font-weight: 600;
-    }
-
-    body.large-text {
-      font-size: 112%;
-    }
-
-    @media (max-width: 768px) {
-      .workspace-frame { padding: 20px 16px; }
-      .hero { padding: 32px 16px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. TOP MOVING MARQUEE -->
+  <!-- 1. TOP MOVING TICKER -->
   <div class="marquee-bar">
     <div class="marquee-track">
-      <span><strong>BHARAT NEXUS LIBRARY</strong> — Free Study Notes, Market Basics & Digital Skills</span>
+      <span><strong>BHARAT NEXUS LIBRARY</strong> — Free Study Notes, Market Basics &amp; Digital Skills</span>
       <span>•</span>
-      <span><strong>Multilingual Support</strong> — Available in English, हिंदी & मराठी</span>
+      <span><strong>Multilingual Knowledge</strong> — Read or Listen in English, हिंदी &amp; मराठी</span>
       <span>•</span>
-      <span><strong>Zero Cost Education</strong> — Built for Students Across India</span>
+      <span><strong>Zero Login &amp; 100% Free</strong> — Built for Students &amp; Families Across India</span>
       <span>•</span>
-      <span><strong>BHARAT NEXUS LIBRARY</strong> — Free Study Notes, Market Basics & Digital Skills</span>
+      <span><strong>BHARAT NEXUS LIBRARY</strong> — Free Study Notes, Market Basics &amp; Digital Skills</span>
       <span>•</span>
+      <span><strong>Multilingual Knowledge</strong> — Read or Listen in English, हिंदी &amp; मराठी</span>
+      <span>•</span>
+      <span><strong>Zero Login &amp; 100% Free</strong> — Built for Students &amp; Families Across India</span>
+    </div>
+  </div>
+
+  <!-- 2. HEADER -->
+  <header class="site-header">
+    <div class="header-left">
+      <a href="index.html" class="brand-logo">BN.</a>
+      <a href="index.html" class="nav-pill">← Smart Citizen Hub</a>
+      <a href="terms.html" class="nav-pill">Terms &amp; Privacy</a>
+    </div>
+
+    <div class="utility-controls">
+      <button type="button" id="voiceToggle" class="tool-btn">🔇 Voice: OFF</button>
+      <button type="button" id="fontToggle" class="tool-btn">A+</button>
+      <button type="button" id="themeToggle" class="tool-btn">☀</button>
+      <button type="button" class="lang-btn active" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+      <button type="button" class="lang-btn" data-lang="mr">मराठी</button>
+    </div>
+  </header>
+
+  <!-- 3. OVERSIZED EDITORIAL HERO -->
+  <section class="hero-section">
+    <div class="hero-badge" id="greetingBadge">OPEN DIGITAL LIBRARY • ZERO LOGIN</div>
+    <h1 class="hero-title">NEXUS LIBRARY</h1>
+    <p class="hero-sub" id="liveDate">Curated guides for exams, financial awareness, office skills, and family cyber safety.</p>
+  </section>
+
+  <!-- 4. MAIN DARK EDITORIAL WORKSPACE -->
+  <main class="page-container">
+    <div class="dark-frame">
+
+      <!-- Daily Motivation -->
+      <div class="quote-banner">
+        <span class="section-kicker">Daily Motivation</span>
+        <p class="quote-text" id="quoteText">"Dream is not that which you see while sleeping; it is something that does not let you sleep."</p>
+        <span class="quote-author" id="quoteAuthor">— Dr. A.P.J. Abdul Kalam</span>
+        <div class="btn-row" style="margin-top:6px;">
+          <button type="button" id="nextQuoteBtn" class="btn-ghost">Next Quote ↻</button>
+          <button type="button" id="listenQuoteBtn" class="btn-ghost">🔊 Listen Quote</button>
+        </div>
+      </div>
+
+      <!-- Search & Shelves -->
+      <div class="edu-controls">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search study notes, market basics, email templates, UPI safety..." />
+        <div class="filter-row">
+          <div class="filter-pills" id="shelvesBar">
+            <button type="button" class="filter-btn active" data-category="all">All Shelves</button>
+            <button type="button" class="filter-btn" data-category="saved">★ Saved</button>
+            <button type="button" class="filter-btn" data-category="Study & Exams">Study &amp; Exams</button>
+            <button type="button" class="filter-btn" data-category="Money & Market Basics">Money &amp; Market Basics</button>
+            <button type="button" class="filter-btn" data-category="Tech & Office">Tech &amp; Office</button>
+            <button type="button" class="filter-btn" data-category="Life & Elders">Life &amp; Elders</button>
+          </div>
+          <span class="results-count" id="notesCount">Showing 4 guides</span>
+        </div>
+      </div>
+
+      <!-- Notes Grid -->
+      <div class="notes-grid" id="notesGrid"></div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>BHARAT NEXUS</strong> — © 2027 Public Utility &amp; Learning Initiative
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Smart Citizen Hub</a>
+      <a href="library.html">Knowledge Library</a>
+      <a href="terms.html">Terms &amp; Privacy</a>
+    </div>
+  </footer>
+
+  <!-- Reader Modal -->
+  <div class="modal-backdrop" id="readerModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span id="modalCategory" style="font-size:0.75rem; font-weight:700; color:#666666; text-transform:uppercase;"></span>
+          <h2 id="modalTitle" style="margin-top:4px; font-size:1.35rem;"></h2>
+        </div>
+        <button type="button" class="close-modal" id="closeModal">Close ✕</button>
+      </div>
+      <div id="modalBody" style="line-height:1.75; font-size:0.98rem; white-space:pre-line;"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const quotes = [
+        { text: '"Dream is not that which you see while sleeping; it is something that does not let you sleep."', author: '— Dr. A.P.J. Abdul Kalam' },
+        { text: '"Arise, awake, and stop not till the goal is reached."', author: '— Swami Vivekananda' },
+        { text: '"Education is the most powerful weapon which you can use to change the world."', author: '— Nelson Mandela' },
+        { text: '"Cultivation of mind should be the ultimate aim of human existence."', author: '— Dr. B.R. Ambedkar' }
+      ];
+
+      const notesData = [
+        {
+          id: 'sensex-nifty',
+          category: 'Money & Market Basics',
+          readTime: '6 min read',
+          title: {
+            en: 'What Are Sensex, Nifty & Mutual Funds? (Beginner Guide)',
+            hi: 'सेंसेक्स, निफ्टी और म्यूचुअल फंड क्या हैं? (शुरुआती गाइड)',
