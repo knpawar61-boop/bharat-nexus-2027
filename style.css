@@ -1,1282 +1,194 @@
-/* =================================================
-   BHARAT NEXUS - PURE BLACK EDITION
-================================================= */
-
-:root {
-    --bg-main: #000000;
-    --bg-surface: #090a0d;
-    --bg-card: #111317;
-    --bg-input: #050608;
-    --text-main: #ffffff;
-    --text-muted: #9ba3af;
-    --gold: #d4af37;
-    --gold-soft: #f5d76e;
-    --border-gold: rgba(212, 175, 55, 0.32);
-    --border-subtle: rgba(255, 255, 255, 0.08);
-}
-
-body.light-mode {
-    --bg-main: #f4f6fa;
-    --bg-surface: #ffffff;
-    --bg-card: #f8fafc;
-    --bg-input: #f1f5f9;
-    --text-main: #0f172a;
-    --text-muted: #475569;
-    --gold: #9a7412;
-    --gold-soft: #855e06;
-    --border-gold: rgba(154, 116, 18, 0.35);
-    --border-subtle: rgba(15, 23, 42, 0.12);
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
-body {
-    background: var(--bg-main);
-    color: var(--text-main);
-    font-family: system-ui, -apple-system, Arial, sans-serif;
-    line-height: 1.6;
-    overflow-x: hidden;
-    transition: background 0.25s ease, color 0.25s ease;
-}
-
-body.large-text {
-    font-size: 18px;
-}
-
-body.large-text p,
-body.large-text li,
-body.large-text label,
-body.large-text input,
-body.large-text textarea {
-    font-size: 16.5px;
-}
-
-.sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-}
-
-/* 100% PURE BLANK DARK BLACK HOME VIEW */
-.blank-home {
-    min-height: calc(100vh - 60px);
-    background: #000000;
-}
-
-/* SLIM 1.5PX ROTATING COLOR BORDER LOCKED TO BUTTON SHAPE */
-.rotating-border-card {
-    position: relative;
-    display: inline-block;
-    border-radius: 14px;
-    padding: 1.5px;
-    overflow: hidden;
-    text-decoration: none;
-    isolation: isolate;
-}
-
-.rotating-border-card::before {
-    content: "";
-    position: absolute;
-    inset: -150%;
-    background: conic-gradient(
-        from 0deg at 50% 50%,
-        #38bdf8 0deg,
-        #22c55e 72deg,
-        #facc15 144deg,
-        #f97316 216deg,
-        #a855f7 288deg,
-        #38bdf8 360deg
-    );
-    animation: spinGlowBorder 5s linear infinite;
-    z-index: -1;
-}
-
-.rotating-inner {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    background: var(--bg-surface);
-    color: var(--text-main);
-    border-radius: 12.5px;
-    width: 100%;
-    height: 100%;
-}
-
-@keyframes spinGlowBorder {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
-
-/* APP SHELL & SIDEBAR */
-.app-shell {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    min-height: 100vh;
-}
-
-.sidebar {
-    width: 260px;
-    flex-shrink: 0;
-    background: var(--bg-surface);
-    border-right: 1px solid var(--border-subtle);
-    padding: 24px 16px;
-    display: flex;
-    flex-direction: column;
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    overflow-y: auto;
-}
-
-.sidebar-brand {
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--border-subtle);
-    margin-bottom: 18px;
-    text-align: center;
-}
-
-.logo {
-    font-size: 22px;
-    letter-spacing: 2px;
-    color: var(--text-main);
-}
-
-.logo span {
-    color: var(--gold);
-}
-
-.sidebar-tagline {
-    font-size: 11px;
-    color: var(--text-muted);
-    margin-top: 6px;
-    letter-spacing: 0.6px;
-}
-
-.sidebar-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    flex: 1;
-}
-
-.side-link {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 11px 14px;
-    border-radius: 10px;
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: 14.5px;
-    font-weight: 500;
-    transition: background 0.2s ease, color 0.2s ease;
-}
-
-.side-link:hover,
-.side-link.active {
-    background: rgba(212, 175, 55, 0.14);
-    color: var(--gold-soft);
-}
-
-.side-library-btn {
-    display: block;
-    margin-top: 12px;
-}
-
-.side-library-btn .rotating-inner {
-    padding: 12px 14px;
-    font-size: 14.5px;
-    font-weight: 700;
-    color: var(--gold-soft);
-    justify-content: flex-start;
-}
-
-.sidebar-footer {
-    margin-top: 20px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border-subtle);
-    text-align: center;
-}
-
-.side-sub-link {
-    display: inline-block;
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: 13px;
-    margin-bottom: 6px;
-}
-
-.side-sub-link:hover {
-    color: var(--gold-soft);
-}
-
-.side-year {
-    font-size: 12px;
-    color: var(--text-muted);
-    opacity: 0.75;
-}
-
-.sidebar-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.7);
-    z-index: 4999;
-}
-
-.sidebar-overlay[hidden] {
-    display: none;
-}
-
-.main-workspace {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    background: #000000;
-}
-
-/* TOPBAR */
-.topbar {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: rgba(0, 0, 0, 0.9);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border-subtle);
-    padding: 11px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-body.light-mode .topbar {
-    background: rgba(255, 255, 255, 0.92);
-}
-
-.menu-toggle-btn {
-    display: none;
-    background: var(--bg-card);
-    color: var(--text-main);
-    border: 1px solid var(--border-gold);
-    padding: 7px 14px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.topbar-controls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-left: auto;
-}
-
-.utility-btn {
-    background: var(--bg-card);
-    color: var(--text-main);
-    border: 1px solid var(--border-subtle);
-    padding: 7px 12px;
-    border-radius: 7px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.utility-btn:hover,
-.utility-btn.active {
-    border-color: var(--gold);
-    color: var(--gold-soft);
-}
-
-.lang-switcher {
-    display: flex;
-    gap: 5px;
-}
-
-.lang-btn {
-    background: var(--bg-card);
-    color: var(--text-muted);
-    border: 1px solid var(--border-subtle);
-    padding: 7px 11px;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.lang-btn.active {
-    background: var(--gold);
-    color: #000000;
-    border-color: var(--gold);
-}
-
-/* SECTIONS */
-section {
-    padding: 72px 5%;
-    text-align: center;
-    border-top: 1px solid var(--border-subtle);
-}
-
-section h2 {
-    color: var(--gold-soft);
-    font-size: clamp(24px, 3.2vw, 34px);
-    margin-bottom: 12px;
-}
-
-.section-subtitle {
-    color: var(--text-muted);
-    font-size: 16px;
-    line-height: 1.75;
-    max-width: 720px;
-    margin: 0 auto 30px auto;
-}
-
-/* RESUME MAKER */
-.resume-workspace {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px;
-    max-width: 1180px;
-    margin: 0 auto;
-    text-align: left;
-    align-items: start;
-}
-
-.resume-form {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-gold);
-    border-radius: 14px;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.form-actions-top {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.secondary-btn {
-    background: var(--bg-card);
-    color: var(--gold-soft);
-    border: 1px solid var(--border-gold);
-    padding: 9px 14px;
-    border-radius: 7px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.secondary-btn:hover {
-    background: var(--gold);
-    color: #000000;
-}
-
-.danger-outline {
-    color: #fca5a5;
-    border-color: rgba(248, 113, 113, 0.45);
-}
-
-body.light-mode .danger-outline {
-    color: #b91c1c;
-}
-
-.danger-outline:hover {
-    background: #dc2626;
-    color: #ffffff;
-}
-
-.form-row-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.form-group label {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--gold-soft);
-}
-
-.form-group input,
-.form-group textarea {
-    width: 100%;
-    padding: 11px 13px;
-    background: var(--bg-input);
-    border: 1px solid var(--border-subtle);
-    border-radius: 8px;
-    color: var(--text-main);
-    font-family: inherit;
-    font-size: 14px;
-    outline: none;
-    resize: vertical;
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-    border-color: var(--gold);
-}
-
-.print-btn {
-    margin-top: 4px;
-    background: var(--gold);
-    color: #000000;
-    border: none;
-    border-radius: 8px;
-    padding: 13px 18px;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.print-btn:hover {
-    background: #ffffff;
-}
-
-.resume-preview-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.preview-label {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--gold-soft);
-    text-align: center;
-}
-
-.resume-paper {
-    background: #ffffff;
-    color: #1f1f1f;
-    border-radius: 10px;
-    padding: 30px 28px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-    min-height: 520px;
-}
-
-.paper-header {
-    border-bottom: 2px solid #b58e24;
-    padding-bottom: 14px;
-    margin-bottom: 16px;
-}
-
-.paper-header h3 {
-    font-size: 25px;
-    color: #111111;
-    margin-bottom: 4px;
-}
-
-.paper-role {
-    font-size: 14.5px;
-    font-weight: 600;
-    color: #8c6b10;
-    margin-bottom: 5px;
-}
-
-.paper-contact {
-    font-size: 13px;
-    color: #444444;
-}
-
-.paper-section {
-    margin-bottom: 16px;
-}
-
-.paper-section h4 {
-    font-size: 12.5px;
-    letter-spacing: 1.2px;
-    color: #8c6b10;
-    border-bottom: 1px solid #e2e2e2;
-    padding-bottom: 4px;
-    margin-bottom: 8px;
-}
-
-.paper-section p,
-.paper-multiline {
-    font-size: 14px;
-    color: #2b2b2b;
-    line-height: 1.6;
-    white-space: pre-line;
-}
-
-.paper-skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    list-style: none;
-}
-
-.paper-skills li {
-    background: #f4efe0;
-    color: #33290a;
-    border: 1px solid #e2d3a3;
-    padding: 4px 10px;
-    border-radius: 5px;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-/* EMI & SAVINGS DASHBOARD */
-.bento-dashboard {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
-    max-width: 1180px;
-    margin: 0 auto;
-    text-align: left;
-}
-
-.bento-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-gold);
-    border-radius: 16px;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.bento-insights {
-    grid-column: 1 / -1;
-}
-
-.bento-card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.bento-card-head h3 {
-    color: var(--text-main);
-    font-size: 19px;
-}
-
-.bento-tag {
-    background: rgba(212, 175, 55, 0.14);
-    color: var(--gold-soft);
-    border: 1px solid var(--border-gold);
-    padding: 3px 10px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.tag-green {
-    background: rgba(34, 197, 94, 0.14);
-    color: #4ade80;
-    border-color: rgba(34, 197, 94, 0.35);
-}
-
-body.light-mode .tag-green {
-    color: #15803d;
-}
-
-.calc-inputs {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.calc-row-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-}
-
-.calc-field label {
-    display: block;
-    font-size: 12.5px;
-    color: var(--text-muted);
-    margin-bottom: 4px;
-    font-weight: 600;
-}
-
-.calc-field input {
-    width: 100%;
-    padding: 10px 12px;
-    background: var(--bg-input);
-    border: 1px solid var(--border-subtle);
-    border-radius: 8px;
-    color: var(--text-main);
-    font-size: 15px;
-    font-weight: 600;
-    outline: none;
-}
-
-.calc-field input:focus {
-    border-color: var(--gold);
-}
-
-.donut-area {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    background: var(--bg-card);
-    border-radius: 12px;
-    padding: 16px;
-}
-
-.donut-svg {
-    width: 124px;
-    height: 124px;
-    transform: rotate(-90deg);
-    flex-shrink: 0;
-}
-
-.donut-track {
-    fill: none;
-    stroke: var(--gold);
-    stroke-width: 15;
-}
-
-.donut-interest {
-    fill: none;
-    stroke: #f97316;
-    stroke-width: 15;
-    stroke-dasharray: 289;
-    stroke-dashoffset: 289;
-    transition: stroke-dashoffset 0.35s ease;
-}
-
-.donut-stats {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 14px;
-    color: var(--text-muted);
-}
-
-.donut-stats strong {
-    color: var(--text-main);
-}
-
-.stat-big {
-    font-size: 16px;
-    color: var(--gold-soft);
-}
-
-.stat-big strong {
-    color: var(--gold-soft);
-    font-size: 19px;
-}
-
-.dot {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    margin-right: 4px;
-}
-
-.dot-principal { background: var(--gold); }
-.dot-interest { background: #f97316; }
-
-.bar-chart {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 8px;
-    height: 165px;
-    background: var(--bg-card);
-    border-radius: 12px;
-    padding: 18px 14px 12px 14px;
-}
-
-.bar-col {
-    flex: 1;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 5px;
-}
-
-.bar-val {
-    font-size: 11px;
-    color: var(--text-muted);
-    white-space: nowrap;
-}
-
-.bar-fill {
-    width: 100%;
-    max-width: 34px;
-    border-radius: 6px 6px 3px 3px;
-    background: linear-gradient(180deg, #f5d76e, #b8860b);
-    min-height: 10px;
-    transition: height 0.35s ease;
-}
-
-.bar-label {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--gold-soft);
-}
-
-.savings-summary-row {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-size: 14.5px;
-    color: var(--text-muted);
-}
-
-.savings-summary-row strong {
-    color: var(--gold-soft);
-    font-size: 16px;
-}
-
-.insights-list {
-    padding-left: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    color: var(--text-main);
-    font-size: 15px;
-}
-
-/* ONLINE SAFETY */
-.safety-scenarios {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    max-width: 960px;
-    margin: 0 auto 22px auto;
-}
-
-.scenario-btn {
-    background: var(--bg-surface);
-    color: var(--text-main);
-    border: 1px solid var(--border-gold);
-    padding: 11px 16px;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.scenario-btn:hover,
-.scenario-btn.active {
-    background: var(--gold);
-    color: #000000;
-}
-
-.safety-result-box {
-    max-width: 820px;
-    margin: 0 auto;
-    background: var(--bg-surface);
-    border: 1.5px solid var(--border-gold);
-    border-radius: 14px;
-    padding: 24px;
-    text-align: left;
-}
-
-.safety-status-tag {
-    display: inline-block;
-    background: rgba(249, 115, 22, 0.16);
-    color: #fb923c;
-    border: 1px solid rgba(249, 115, 22, 0.45);
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 10px;
-}
-
-body.light-mode .safety-status-tag {
-    color: #c2410c;
-}
-
-.safety-result-box h3 {
-    color: var(--gold-soft);
-    font-size: 20px;
-    margin-bottom: 10px;
-}
-
-.safety-result-box p {
-    color: var(--text-main);
-    margin-bottom: 12px;
-}
-
-.safety-result-box ul {
-    padding-left: 20px;
-    color: var(--text-muted);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-/* EDUCATION */
-.search-box-wrap {
-    margin: 18px auto 16px auto;
-    max-width: 580px;
-}
-
-#education-search {
-    width: 100%;
-    padding: 14px 16px;
-    border: 1.5px solid var(--gold);
-    border-radius: 10px;
-    background: var(--bg-surface);
-    color: var(--text-main);
-    font-size: 15.5px;
-    outline: none;
-}
-
-.filter-pills {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 9px;
-    margin-bottom: 16px;
-}
-
-.filter-btn {
-    background: var(--bg-surface);
-    color: var(--text-muted);
-    border: 1px solid var(--border-gold);
-    padding: 8px 15px;
-    border-radius: 999px;
-    font-size: 13.5px;
-    cursor: pointer;
-}
-
-.filter-btn.active {
-    background: var(--gold);
-    color: #000000;
-    font-weight: 700;
-}
-
-.results-count {
-    color: var(--text-muted);
-    font-size: 14px;
-    margin-bottom: 22px;
-}
-
-.opportunity-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
-    gap: 22px;
-    text-align: left;
-    max-width: 1180px;
-    margin: 0 auto;
-    align-items: start;
-}
-
-.guide-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-gold);
-    border-radius: 14px;
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-}
-
-.guide-badge {
-    align-self: flex-start;
-    background: rgba(212, 175, 55, 0.14);
-    color: var(--gold-soft);
-    border: 1px solid var(--border-gold);
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.guide-card h3 {
-    color: var(--text-main);
-    font-size: 19px;
-    line-height: 1.35;
-}
-
-.guide-summary {
-    color: var(--text-muted);
-    font-size: 14.5px;
-}
-
-.fee-alert {
-    background: rgba(56, 189, 248, 0.1);
-    border-left: 3px solid var(--gold);
-    padding: 10px 12px;
-    border-radius: 6px;
-    font-size: 14px;
-    color: var(--text-main);
-}
-
-.steps-box h4 {
-    color: var(--gold-soft);
-    font-size: 13.5px;
-    margin-bottom: 7px;
-}
-
-.steps-list {
-    padding-left: 18px;
-    color: var(--text-muted);
-    font-size: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.read-notes-btn {
-    background: rgba(212, 175, 55, 0.15);
-    color: var(--gold-soft);
-    border: 1px solid var(--gold);
-    border-radius: 8px;
-    padding: 10px 14px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.read-notes-btn:hover {
-    background: var(--gold);
-    color: #000000;
-}
-
-.card-notes-drawer {
-    background: var(--bg-main);
-    border: 1px solid var(--border-gold);
-    border-radius: 10px;
-    padding: 14px;
-    font-size: 14px;
-    color: var(--text-main);
-}
-
-.card-notes-drawer h5 {
-    color: var(--gold-soft);
-    margin-bottom: 8px;
-}
-
-.card-notes-drawer ul {
-    padding-left: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.empty-state {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 36px;
-    border: 1px dashed var(--border-gold);
-    border-radius: 12px;
-    color: var(--text-muted);
-}
-
-/* TEAM */
-.founder-card {
-    max-width: 600px;
-    margin: 10px auto 30px auto;
-    padding: 32px 26px;
-    border-radius: 16px;
-    background: var(--bg-surface);
-    border: 1.5px solid var(--gold);
-    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.14);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 11px;
-}
-
-.team-avatar {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background: var(--bg-card);
-    border: 1px solid var(--border-gold);
-    color: var(--gold-soft);
-    font-weight: 700;
-    font-size: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.founder-avatar {
-    width: 66px;
-    height: 66px;
-    font-size: 21px;
-    background: linear-gradient(135deg, #f5d76e, #b8860b);
-    color: #000000;
-    border: none;
-}
-
-.team-badge {
-    background: rgba(212, 175, 55, 0.16);
-    color: var(--gold-soft);
-    border: 1px solid var(--border-gold);
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.4px;
-}
-
-.founder-name {
-    font-family: "Cinzel", Georgia, "Times New Roman", serif;
-    font-size: clamp(27px, 4vw, 37px);
-    font-weight: 700;
-    letter-spacing: 3px;
-    color: var(--gold-soft);
-}
-
-.team-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-    max-width: 1180px;
-    margin: 0 auto;
-}
-
-.team-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-gold);
-    border-radius: 14px;
-    padding: 22px 16px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-}
-
-.team-role {
-    color: var(--gold-soft);
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.member-name {
-    font-family: inherit;
-    font-size: 18.5px;
-    font-weight: 700;
-    color: var(--text-main);
-}
-
-.team-bio {
-    color: var(--text-muted);
-    font-size: 13.5px;
-    line-height: 1.6;
-}
-
-/* FOOTER */
-footer {
-    padding: 34px 20px;
-    text-align: center;
-    color: var(--text-muted);
-    border-top: 1px solid var(--border-subtle);
-}
-
-footer h3 {
-    color: var(--gold-soft);
-    margin-bottom: 8px;
-}
-
-.footer-links {
-    margin: 10px 0;
-}
-
-.footer-links a {
-    color: var(--gold-soft);
-    text-decoration: none;
-    margin: 0 6px;
-    font-weight: 600;
-}
-
-.footer-links a:hover {
-    text-decoration: underline;
-}
-
-/* ASSISTANT */
-.chat-button {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    width: 56px;
-    height: 56px;
-    border: none;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #f5d76e, #b8860b);
-    color: #000000;
-    font-size: 24px;
-    font-weight: bold;
-    cursor: pointer;
-    z-index: 9000;
-    box-shadow: 0 0 20px rgba(212, 175, 55, 0.45);
-}
-
-.chat-box {
-    position: fixed;
-    right: 20px;
-    bottom: 88px;
-    width: 315px;
-    max-width: calc(100vw - 32px);
-    background: var(--bg-surface);
-    border: 1.5px solid var(--gold);
-    border-radius: 14px;
-    padding: 18px;
-    z-index: 8999;
-    display: none;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
-}
-
-.chat-box.chat-open {
-    display: block;
-}
-
-.chat-heading {
-    color: var(--gold-soft);
-    font-size: 16px;
-    font-weight: 700;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border-subtle);
-    margin-bottom: 10px;
-}
-
-.chat-content p {
-    color: var(--text-main);
-    font-size: 14px;
-    margin-bottom: 10px;
-}
-
-.chat-quick-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.chat-quick-btn {
-    background: var(--bg-card);
-    color: var(--gold-soft);
-    border: 1px solid var(--border-gold);
-    border-radius: 8px;
-    padding: 9px 12px;
-    text-align: left;
-    font-size: 13px;
-    cursor: pointer;
-}
-
-.chat-quick-btn:hover {
-    background: var(--gold);
-    color: #000000;
-}
-
-/* RESPONSIVE */
-@media (max-width: 1100px) {
-    .team-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 940px) {
-    .menu-toggle-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
     }
 
-    .sidebar {
-        position: fixed;
-        left: 0;
-        top: 0;
-        z-index: 5000;
-        transform: translateX(-100%);
-        transition: transform 0.25s ease;
-    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: #FFFFFF; color: #161616; max-width: 680px; width: 100%; border-radius: 16px; padding: 32px; max-height: 85vh; overflow-y: auto; }
+    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--border-light); padding-bottom: 14px; }
+    .close-modal { background: #141414; color: #FFFFFF; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    body.large-text { font-size: 112%; }
+    @media (max-width: 768px) { .workspace-frame { padding: 20px 16px; } .hero { padding: 32px 16px; } }
+  </style>
+</head>
+<body>
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span><strong>BHARAT NEXUS LIBRARY</strong> — Free Study Notes, Market Basics & Digital Skills</span>
+      <span>•</span>
+      <span><strong>Multilingual Support</strong> — Available in English, हिंदी & मराठी</span>
+      <span>•</span>
+      <span><strong>Zero Cost Education</strong> — Built for Students Across India</span>
+      <span>•</span>
+      <span><strong>BHARAT NEXUS LIBRARY</strong> — Free Study Notes, Market Basics & Digital Skills</span>
+      <span>•</span>
+      <span><strong>Multilingual Support</strong> — Available in English, हिंदी & मराठी</span>
+      <span>•</span>
+      <span><strong>Zero Cost Education</strong> — Built for Students Across India</span>
+    </div>
+  </div>
 
-    .sidebar.open {
-        transform: translateX(0);
-    }
+  <header>
+    <div class="header-left">
+      <a href="index.html" class="brand-logo">BN.</a>
+      <a href="index.html" class="nav-pill">← Smart Citizen Hub</a>
+      <a href="terms.html" class="nav-pill">Terms & Privacy</a>
+    </div>
+    <div class="utility-controls">
+      <button id="voiceToggle" class="tool-btn">🔊 Voice: OFF</button>
+      <button id="fontToggle" class="tool-btn">A+</button>
+      <button class="tool-btn lang-btn active" data-lang="en">EN</button>
+      <button class="tool-btn lang-btn" data-lang="hi">हिंदी</button>
+      <button class="tool-btn lang-btn" data-lang="mr">मराठी</button>
+    </div>
+  </header>
 
-    .resume-workspace,
-    .bento-dashboard {
-        grid-template-columns: 1fr;
-    }
-}
+  <section class="hero">
+    <div class="badge-box" id="greetingBadge">GOOD AFTERNOON • OPEN DIGITAL LIBRARY</div>
+    <h1>BHARAT NEXUS LIBRARY</h1>
+    <p class="hero-date" id="liveDate">Friday, 4 December 2026</p>
+  </section>
 
-@media (max-width: 600px) {
-    .form-row-2,
-    .calc-row-2,
-    .team-grid {
-        grid-template-columns: 1fr;
-    }
+  <section class="workspace-wrapper">
+    <div class="workspace-frame">
+      <div class="quote-panel">
+        <span class="quote-label">Daily Motivation</span>
+        <p class="quote-text" id="quoteText">"Dream is not that which you see while sleeping; it is something that does not let you sleep."</p>
+        <span class="quote-author" id="quoteAuthor">— Dr. A.P.J. Abdul Kalam</span>
+        <div class="quote-actions">
+          <button id="nextQuoteBtn" class="dark-btn">Next Quote ↻</button>
+          <button id="listenQuoteBtn" class="dark-btn">🔊 Listen Quote</button>
+        </div>
+      </div>
 
-    section {
-        padding: 50px 18px;
-    }
-}
+      <div class="controls-row">
+        <input type="text" id="searchInput" class="library-search" placeholder="Search study notes, market basics, English, digital skills..." />
+        <div class="shelves-bar" id="shelvesBar">
+          <button class="shelf-pill active" data-category="all">All Shelves</button>
+          <button class="shelf-pill" data-category="saved">★ Saved</button>
+          <button class="shelf-pill" data-category="Study & Exams">Study & Exams</button>
+          <button class="shelf-pill" data-category="Money & Market Basics">Money & Market Basics</button>
+          <button class="shelf-pill" data-category="Tech & Office">Tech & Office</button>
+          <button class="shelf-pill" data-category="Life & Elders">Life & Elders</button>
+        </div>
+      </div>
 
-/* BULLETPROOF PRINT */
-@media print {
-    .sidebar-overlay,
-    .sidebar,
-    .topbar,
-    #home,
-    #money-dashboard,
-    #safety-guide,
-    #education,
-    #team,
-    footer,
-    .resume-form,
-    .preview-label,
-    #resume-builder > h2,
-    #resume-builder > .section-subtitle,
-    .chat-button,
-    .chat-box {
-        display: none !important;
-    }
+      <div class="notes-grid" id="notesGrid"></div>
+    </div>
+  </section>
 
-    body,
-    .app-shell,
-    .main-workspace,
-    #resume-builder,
-    .resume-workspace,
-    .resume-preview-wrap {
-        display: block !important;
-        background: #ffffff !important;
-        color: #000000 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        border: none !important;
-        width: 100% !important;
-    }
+  <div class="modal-backdrop" id="readerModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span id="modalCategory" style="font-size:0.75rem; font-weight:700; color:#666; text-transform:uppercase;"></span>
+          <h2 id="modalTitle" style="margin-top:4px;"></h2>
+        </div>
+        <button class="close-modal" id="closeModal">Close ✕</button>
+      </div>
+      <div id="modalBody" style="line-height:1.7; font-size:0.98rem;"></div>
+    </div>
+  </div>
 
-    .resume-paper {
-        box-shadow: none !important;
-        padding: 0 !important;
-        min-height: auto !important;
-    }
-}
+  <script>
+    const quotes = [
+      { text: '"Dream is not that which you see while sleeping; it is something that does not let you sleep."', author: '— Dr. A.P.J. Abdul Kalam' },
+      { text: '"Arise, awake, and stop not till the goal is reached."', author: '— Swami Vivekananda' },
+      { text: '"Education is the most powerful weapon which you can use to change the world."', author: '— Nelson Mandela' },
+      { text: '"Cultivation of mind should be the ultimate aim of human existence."', author: '— Dr. B.R. Ambedkar' }
+    ];
+
+    const notesData = [
+      {
+        id: 'sensex-nifty',
+        category: 'Money & Market Basics',
+        readTime: '6 min read',
+        title: {
+          en: 'What Are Sensex, Nifty & Mutual Funds? (Beginner Guide)',
+          hi: 'सेंसेक्स, निफ्टी और म्यूचुअल फंड क्या हैं? (शुरुआती गाइड)',
+          mr: 'सेन्सेक्स, निफ्टी आणि म्युच्युअल फंड म्हणजे काय? (सोपी माहिती)'
+        },
+        summary: {
+          en: 'Understand how India’s stock market indices work and how SIPs build long-term wealth safely.',
+          hi: 'समझें कि भारत के शेयर बाजार सूचकांक कैसे काम करते हैं और SIP सुरक्षित रूप से संपत्ति कैसे बनाता है।',
+          mr: 'भारतीय शेअर बाजार कसा चालतो आणि SIP द्वारे सुरक्षित गुंतवणूक कशी करावी ते समजून घ्या.'
+        },
+        content: 'Sensex tracks the top 30 companies on the Bombay Stock Exchange (BSE), while Nifty 50 tracks the top 50 companies on the National Stock Exchange (NSE). Instead of guessing individual stocks, beginners often use Index Mutual Funds via monthly SIPs to grow savings steadily over time.'
+      },
+      {
+        id: 'active-recall',
+        category: 'Study & Exams',
+        readTime: '5 min read',
+        title: {
+          en: 'Active Recall: Remember 3x More Before Exams',
+          hi: 'एक्टिव रिकॉल: परीक्षा से पहले 3 गुना अधिक याद रखें',
+          mr: 'अ‍ॅक्टिव्ह रिकॉल: परीक्षेपूर्वी ३ पट जास्त लक्षात ठेवा'
+        },
+        summary: {
+          en: 'Stop re-reading textbooks endlessly—use self-testing and spaced repetition to lock concepts in memory.',
+          hi: 'किताबों को बार-बार पढ़ने के बजाय खुद का टेस्ट लें और कठिन विषयों को आसानी से याद रखें।',
+          mr: 'पुस्तके पुन्हा पुन्हा वाचण्याऐवजी स्वतःची चाचणी घ्या आणि अवघड विषय कायमचे लक्षात ठेवा.'
+        },
+        content: 'Close your book after reading one page and write down everything you remember on a blank sheet. Check what you missed, then review again after 1 day, 3 days, and 7 days. This strengthens memory pathways far faster than passive highlighting.'
+      },
+      {
+        id: 'pro-email',
+        category: 'Tech & Office',
+        readTime: '4 min read',
+        title: {
+          en: 'How to Write a Professional Job / College Email',
+          hi: 'प्रोफेशनल जॉब या कॉलेज ईमेल कैसे लिखें',
+          mr: 'प्रोफेशनल नोकरी किंवा कॉलेज ईमेल कसा लिहावा'
+        },
+        summary: {
+          en: 'Ready-to-use templates for job applications, leave requests, and official bank or office communication.',
+          hi: 'नौकरी के आवेदन, छुट्टी और आधिकारिक कार्यालय संचार के लिए तैयार ईमेल टेम्पलेट्स।',
+          mr: 'नोकरीचा अर्ज, रजेचा अर्ज आणि अधिकृत कामासाठी तयार ईमेल नमुने.'
+        },
+        content: 'Always use a clear Subject Line (e.g., "Application for Computer Operator Role – [Your Name]"). Keep paragraphs short: state who you are, why you are writing, attach documents clearly, and end with "Sincerely, [Your Name & Phone]".'
+      },
+      {
+        id: 'digital-safety',
+        category: 'Life & Elders',
+        readTime: '5 min read',
+        title: {
+          en: 'UPI & Banking Safety Rules Every Family Should Know',
+          hi: 'UPI और बैंकिंग सुरक्षा नियम जो हर परिवार को जानने चाहिए',
+          mr: 'UPI आणि बँकिंग सुरक्षिततेचे नियम प्रत्येक कुटुंबासाठी'
+        },
+        summary: {
+          en: 'Simple habits to protect elders and students from fake KYC links, screen-sharing apps, and OTP scams.',
+          hi: 'बुजुर्गों और छात्रों को फर्जी KYC लिंक और OTP धोखाधड़ी से बचाने की आसान आदतें।',
+          mr: 'ज्येष्ठ नागरिक आणि विद्यार्थ्यांना बनावट KYC लिंक आणि OTP फसवणुकीपासून वाचवण्याचे सोपे उपाय.'
+        },
+        content: 'Remember: You NEVER need to enter your UPI PIN to receive money. Never share OTPs on phone calls, avoid clicking shortened SMS links claiming your bank account will be blocked, and verify official numbers directly from the back of your bank card.'
+      }
+    ];
+
+    let currentLang = 'en';
+    let currentCategory = 'all';
+    let quoteIndex = 0;
+    let voiceEnabled = false;
+    let savedIds = JSON.parse(localStorage.getItem('bn_saved_notes') || '[]');
+
+    function renderNotes() {
+      const grid = document.getElementById('notesGrid');
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      grid.innerHTML = '';
+
+      const filtered = notesData.filter(note => {
+        const matchesCat =
+          currentCategory === 'all' ||
+          (currentCategory === 'saved' && savedIds.includes(note.id)) ||
+          note.category === currentCategory;
+        const title = note.title[currentLang].toLowerCase();
+        const summary = note.summary[currentLang].toLowerCase();
+        const matchesQuery = title.includes(query) || summary.includes(query) || note.category.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
