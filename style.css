@@ -1,194 +1,580 @@
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 1000;
-    }
+/* =========================================================
+   BHARAT NEXUS 2027 — SWISS-EDITORIAL DESIGN SYSTEM
+   Unified Stylesheet for index.html, library.html & terms.html
+   ========================================================= */
 
-    .modal-backdrop.open { display: flex; }
-    .modal-box { background: #FFFFFF; color: #161616; max-width: 680px; width: 100%; border-radius: 16px; padding: 32px; max-height: 85vh; overflow-y: auto; }
-    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--border-light); padding-bottom: 14px; }
-    .close-modal { background: #141414; color: #FFFFFF; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; }
-    body.large-text { font-size: 112%; }
-    @media (max-width: 768px) { .workspace-frame { padding: 20px 16px; } .hero { padding: 32px 16px; } }
-  </style>
-</head>
-<body>
-  <div class="marquee-bar">
-    <div class="marquee-track">
-      <span><strong>BHARAT NEXUS LIBRARY</strong> — Free Study Notes, Market Basics & Digital Skills</span>
-      <span>•</span>
-      <span><strong>Multilingual Support</strong> — Available in English, हिंदी & मराठी</span>
-      <span>•</span>
-      <span><strong>Zero Cost Education</strong> — Built for Students Across India</span>
-      <span>•</span>
-      <span><strong>BHARAT NEXUS LIBRARY</strong> — Free Study Notes, Market Basics & Digital Skills</span>
-      <span>•</span>
-      <span><strong>Multilingual Support</strong> — Available in English, हिंदी & मराठी</span>
-      <span>•</span>
-      <span><strong>Zero Cost Education</strong> — Built for Students Across India</span>
-    </div>
-  </div>
+:root {
+  --bg-page: #F3F3F3;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #E8E8E8;
+  --bg-dark: #141414;
+  --bg-dark-card: #1E1E1E;
+  --bg-dark-elevated: #282828;
+  --text-main: #161616;
+  --text-muted: #666666;
+  --text-on-dark: #F5F5F5;
+  --text-muted-dark: #A3A3A3;
+  --border-light: #DCDCDC;
+  --border-dark: #2E2E2E;
+  --accent: #FACC15;
+  --accent-hover: #EAB308;
+  --danger: #EF4444;
+  --success: #22C55E;
+}
 
-  <header>
-    <div class="header-left">
-      <a href="index.html" class="brand-logo">BN.</a>
-      <a href="index.html" class="nav-pill">← Smart Citizen Hub</a>
-      <a href="terms.html" class="nav-pill">Terms & Privacy</a>
-    </div>
-    <div class="utility-controls">
-      <button id="voiceToggle" class="tool-btn">🔊 Voice: OFF</button>
-      <button id="fontToggle" class="tool-btn">A+</button>
-      <button class="tool-btn lang-btn active" data-lang="en">EN</button>
-      <button class="tool-btn lang-btn" data-lang="hi">हिंदी</button>
-      <button class="tool-btn lang-btn" data-lang="mr">मराठी</button>
-    </div>
-  </header>
+/* Optional High-Contrast / Dark Toggle */
+body.dark-theme {
+  --bg-page: #111111;
+  --bg-surface: #1A1A1A;
+  --bg-subtle: #242424;
+  --text-main: #F3F3F3;
+  --text-muted: #A3A3A3;
+  --border-light: #2E2E2E;
+}
 
-  <section class="hero">
-    <div class="badge-box" id="greetingBadge">GOOD AFTERNOON • OPEN DIGITAL LIBRARY</div>
-    <h1>BHARAT NEXUS LIBRARY</h1>
-    <p class="hero-date" id="liveDate">Friday, 4 December 2026</p>
-  </section>
+body.large-text {
+  font-size: 112%;
+}
 
-  <section class="workspace-wrapper">
-    <div class="workspace-frame">
-      <div class="quote-panel">
-        <span class="quote-label">Daily Motivation</span>
-        <p class="quote-text" id="quoteText">"Dream is not that which you see while sleeping; it is something that does not let you sleep."</p>
-        <span class="quote-author" id="quoteAuthor">— Dr. A.P.J. Abdul Kalam</span>
-        <div class="quote-actions">
-          <button id="nextQuoteBtn" class="dark-btn">Next Quote ↻</button>
-          <button id="listenQuoteBtn" class="dark-btn">🔊 Listen Quote</button>
-        </div>
-      </div>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-      <div class="controls-row">
-        <input type="text" id="searchInput" class="library-search" placeholder="Search study notes, market basics, English, digital skills..." />
-        <div class="shelves-bar" id="shelvesBar">
-          <button class="shelf-pill active" data-category="all">All Shelves</button>
-          <button class="shelf-pill" data-category="saved">★ Saved</button>
-          <button class="shelf-pill" data-category="Study & Exams">Study & Exams</button>
-          <button class="shelf-pill" data-category="Money & Market Basics">Money & Market Basics</button>
-          <button class="shelf-pill" data-category="Tech & Office">Tech & Office</button>
-          <button class="shelf-pill" data-category="Life & Elders">Life & Elders</button>
-        </div>
-      </div>
+html {
+  scroll-behavior: smooth;
+}
 
-      <div class="notes-grid" id="notesGrid"></div>
-    </div>
-  </section>
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.55;
+  overflow-x: hidden;
+  transition: background-color 0.25s, color 0.25s;
+}
 
-  <div class="modal-backdrop" id="readerModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div>
-          <span id="modalCategory" style="font-size:0.75rem; font-weight:700; color:#666; text-transform:uppercase;"></span>
-          <h2 id="modalTitle" style="margin-top:4px;"></h2>
-        </div>
-        <button class="close-modal" id="closeModal">Close ✕</button>
-      </div>
-      <div id="modalBody" style="line-height:1.7; font-size:0.98rem;"></div>
-    </div>
-  </div>
+/* 1. TOP MOVING MARQUEE */
+.marquee-bar {
+  width: 100%;
+  border-bottom: 1px solid var(--border-light);
+  padding: 10px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  background: var(--bg-page);
+}
 
-  <script>
-    const quotes = [
-      { text: '"Dream is not that which you see while sleeping; it is something that does not let you sleep."', author: '— Dr. A.P.J. Abdul Kalam' },
-      { text: '"Arise, awake, and stop not till the goal is reached."', author: '— Swami Vivekananda' },
-      { text: '"Education is the most powerful weapon which you can use to change the world."', author: '— Nelson Mandela' },
-      { text: '"Cultivation of mind should be the ultimate aim of human existence."', author: '— Dr. B.R. Ambedkar' }
-    ];
+.marquee-track {
+  display: inline-block;
+  animation: scrollTicker 32s linear infinite;
+}
 
-    const notesData = [
-      {
-        id: 'sensex-nifty',
-        category: 'Money & Market Basics',
-        readTime: '6 min read',
-        title: {
-          en: 'What Are Sensex, Nifty & Mutual Funds? (Beginner Guide)',
-          hi: 'सेंसेक्स, निफ्टी और म्यूचुअल फंड क्या हैं? (शुरुआती गाइड)',
-          mr: 'सेन्सेक्स, निफ्टी आणि म्युच्युअल फंड म्हणजे काय? (सोपी माहिती)'
-        },
-        summary: {
-          en: 'Understand how India’s stock market indices work and how SIPs build long-term wealth safely.',
-          hi: 'समझें कि भारत के शेयर बाजार सूचकांक कैसे काम करते हैं और SIP सुरक्षित रूप से संपत्ति कैसे बनाता है।',
-          mr: 'भारतीय शेअर बाजार कसा चालतो आणि SIP द्वारे सुरक्षित गुंतवणूक कशी करावी ते समजून घ्या.'
-        },
-        content: 'Sensex tracks the top 30 companies on the Bombay Stock Exchange (BSE), while Nifty 50 tracks the top 50 companies on the National Stock Exchange (NSE). Instead of guessing individual stocks, beginners often use Index Mutual Funds via monthly SIPs to grow savings steadily over time.'
-      },
-      {
-        id: 'active-recall',
-        category: 'Study & Exams',
-        readTime: '5 min read',
-        title: {
-          en: 'Active Recall: Remember 3x More Before Exams',
-          hi: 'एक्टिव रिकॉल: परीक्षा से पहले 3 गुना अधिक याद रखें',
-          mr: 'अ‍ॅक्टिव्ह रिकॉल: परीक्षेपूर्वी ३ पट जास्त लक्षात ठेवा'
-        },
-        summary: {
-          en: 'Stop re-reading textbooks endlessly—use self-testing and spaced repetition to lock concepts in memory.',
-          hi: 'किताबों को बार-बार पढ़ने के बजाय खुद का टेस्ट लें और कठिन विषयों को आसानी से याद रखें।',
-          mr: 'पुस्तके पुन्हा पुन्हा वाचण्याऐवजी स्वतःची चाचणी घ्या आणि अवघड विषय कायमचे लक्षात ठेवा.'
-        },
-        content: 'Close your book after reading one page and write down everything you remember on a blank sheet. Check what you missed, then review again after 1 day, 3 days, and 7 days. This strengthens memory pathways far faster than passive highlighting.'
-      },
-      {
-        id: 'pro-email',
-        category: 'Tech & Office',
-        readTime: '4 min read',
-        title: {
-          en: 'How to Write a Professional Job / College Email',
-          hi: 'प्रोफेशनल जॉब या कॉलेज ईमेल कैसे लिखें',
-          mr: 'प्रोफेशनल नोकरी किंवा कॉलेज ईमेल कसा लिहावा'
-        },
-        summary: {
-          en: 'Ready-to-use templates for job applications, leave requests, and official bank or office communication.',
-          hi: 'नौकरी के आवेदन, छुट्टी और आधिकारिक कार्यालय संचार के लिए तैयार ईमेल टेम्पलेट्स।',
-          mr: 'नोकरीचा अर्ज, रजेचा अर्ज आणि अधिकृत कामासाठी तयार ईमेल नमुने.'
-        },
-        content: 'Always use a clear Subject Line (e.g., "Application for Computer Operator Role – [Your Name]"). Keep paragraphs short: state who you are, why you are writing, attach documents clearly, and end with "Sincerely, [Your Name & Phone]".'
-      },
-      {
-        id: 'digital-safety',
-        category: 'Life & Elders',
-        readTime: '5 min read',
-        title: {
-          en: 'UPI & Banking Safety Rules Every Family Should Know',
-          hi: 'UPI और बैंकिंग सुरक्षा नियम जो हर परिवार को जानने चाहिए',
-          mr: 'UPI आणि बँकिंग सुरक्षिततेचे नियम प्रत्येक कुटुंबासाठी'
-        },
-        summary: {
-          en: 'Simple habits to protect elders and students from fake KYC links, screen-sharing apps, and OTP scams.',
-          hi: 'बुजुर्गों और छात्रों को फर्जी KYC लिंक और OTP धोखाधड़ी से बचाने की आसान आदतें।',
-          mr: 'ज्येष्ठ नागरिक आणि विद्यार्थ्यांना बनावट KYC लिंक आणि OTP फसवणुकीपासून वाचवण्याचे सोपे उपाय.'
-        },
-        content: 'Remember: You NEVER need to enter your UPI PIN to receive money. Never share OTPs on phone calls, avoid clicking shortened SMS links claiming your bank account will be blocked, and verify official numbers directly from the back of your bank card.'
-      }
-    ];
+.marquee-bar:hover .marquee-track {
+  animation-play-state: paused;
+}
 
-    let currentLang = 'en';
-    let currentCategory = 'all';
-    let quoteIndex = 0;
-    let voiceEnabled = false;
-    let savedIds = JSON.parse(localStorage.getItem('bn_saved_notes') || '[]');
+.marquee-track span {
+  margin: 0 22px;
+}
 
-    function renderNotes() {
-      const grid = document.getElementById('notesGrid');
-      const query = document.getElementById('searchInput').value.toLowerCase();
-      grid.innerHTML = '';
+.marquee-track strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
 
-      const filtered = notesData.filter(note => {
-        const matchesCat =
-          currentCategory === 'all' ||
-          (currentCategory === 'saved' && savedIds.includes(note.id)) ||
-          note.category === currentCategory;
-        const title = note.title[currentLang].toLowerCase();
-        const summary = note.summary[currentLang].toLowerCase();
-        const matchesQuery = title.includes(query) || summary.includes(query) || note.category.toLowerCase().includes(query);
-        return matchesCat && matchesQuery;
-      });
+@keyframes scrollTicker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
 
+/* 2. HEADER & UTILITY CONTROLS */
+.site-header {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.brand-logo {
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: -0.05em;
+  text-decoration: none;
+  color: var(--text-main);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: opacity 0.2s;
+}
+
+.main-nav a:hover {
+  opacity: 0.6;
+}
+
+.nav-pill {
+  text-decoration: none;
+  color: var(--text-main);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  padding: 7px 14px;
+  border-radius: 7px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.nav-pill:hover {
+  background: var(--bg-subtle);
+}
+
+.utility-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.tool-btn,
+.lang-btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  color: var(--text-main);
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tool-btn:hover,
+.lang-btn:hover {
+  border-color: var(--text-main);
+}
+
+.tool-btn.active,
+.lang-btn.active {
+  background: var(--bg-dark);
+  color: #FFFFFF;
+  border-color: var(--bg-dark);
+}
+
+body.dark-theme .tool-btn.active,
+body.dark-theme .lang-btn.active {
+  background: var(--accent);
+  color: #111111;
+  border-color: var(--accent);
+}
+
+/* 3. OVERSIZED EDITORIAL HERO */
+.hero-section {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 48px 28px 52px;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-block;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  background: var(--bg-surface);
+}
+
+.hero-title {
+  font-size: clamp(2.8rem, 10vw, 8.4rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  color: var(--text-main);
+  margin: 8px 0 20px;
+  text-transform: uppercase;
+}
+
+.hero-sub {
+  font-size: 1.02rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* 4. MAIN DARK SHOWCASE WORKSPACE */
+.page-container {
+  max-width: 1360px;
+  margin: 0 auto 72px;
+  padding: 0 28px;
+}
+
+.dark-frame {
+  background: var(--bg-dark);
+  border-radius: 20px;
+  padding: 40px;
+  color: var(--text-on-dark);
+  position: relative;
+}
+
+.section-block {
+  margin-bottom: 56px;
+}
+
+.section-block:last-child {
+  margin-bottom: 0;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.section-kicker {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  font-weight: 700;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.section-header h2 {
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+}
+
+.section-header p {
+  font-size: 0.92rem;
+  color: var(--text-muted-dark);
+  max-width: 540px;
+}
+
+/* Quick Access Grid (Hero Showcase Cards) */
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.quick-card {
+  background: var(--bg-dark-card);
+  border: 1px solid var(--border-dark);
+  border-radius: 14px;
+  padding: 22px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s, border-color 0.2s;
+  display: block;
+}
+
+.quick-card:hover {
+  transform: translateY(-3px);
+  border-color: #555555;
+}
+
+.quick-card span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.quick-card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #FFFFFF;
+}
+
+.quick-card p {
+  font-size: 0.86rem;
+  color: var(--text-muted-dark);
+}
+
+/* 5. RESUME & BIODATA MAKER */
+.resume-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.dark-panel {
+  background: var(--bg-dark-card);
+  border: 1px solid var(--border-dark);
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #D4D4D4;
+}
+
+.form-group input,
+.form-group textarea {
+  background: #141414;
+  border: 1px solid #333333;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #111111;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-accent:hover {
+  background: var(--accent-hover);
+}
+
+.btn-ghost {
+  background: #2A2A2A;
+  color: #FFFFFF;
+  border: 1px solid #3D3D3D;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-ghost:hover {
+  background: #383838;
+}
+
+/* A4 Paper Resume Preview */
+.resume-paper {
+  background: #FFFFFF;
+  color: #161616;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.resume-paper-tag {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #666666;
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.resume-paper h3 {
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #111111;
+}
+
+.resume-role {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #444444;
+  margin-top: 2px;
+}
+
+.resume-contact {
+  font-size: 0.82rem;
+  color: #666666;
+  margin-top: 6px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #161616;
+}
+
+.resume-sec {
+  margin-top: 14px;
+}
+
+.resume-sec h4 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #111111;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.resume-sec p {
+  font-size: 0.88rem;
+  color: #333333;
+  white-space: pre-line;
+}
+
+.resume-skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin-top: 6px;
+}
+
+.resume-skills-list li {
+  background: #F3F3F3;
+  border: 1px solid #DCDCDC;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* 6. EMI & SAVINGS DASHBOARD */
+.money-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+}
+
+.card-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.card-top-row h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.mini-pill {
+  background: #2A2A2A;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.stat-list {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #2A2A2A;
+}
+
+.stat-row strong {
+  color: #FFFFFF;
+}
+
+.donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.bars-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 130px;
+  margin-top: 18px;
+  padding-top: 20px;
+  border-bottom: 1px solid #333333;
+}
+
+.bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.bar-val {
+  font-size: 0.68rem;
+  color: #CCCCCC;
+}
+
+.bar-fill {
+  width: 100%;
